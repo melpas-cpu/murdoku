@@ -19,6 +19,23 @@ public class Murdoku {
     static final int PIEDRA = 5;
     static final int MESA = 6;
 
+    // Colores para la consola
+    static final String RESET = "\u001B[0m";
+
+    static final String VERDE = "\u001B[32m";
+    static final String AMARILLO = "\u001B[33m";
+    static final String AZUL = "\u001B[34m";
+    static final String MORADO = "\u001B[35m";
+    static final String ROJO = "\u001B[31m";
+    static final String NEGRITA = "\u001B[1m";
+    static final String GRIS = "\u001B[90m";
+    static final String ROSA = "\u001B[95m";
+
+    // Colores de fondo
+    static final String FONDO_VERDE = "\u001B[42m";
+    static final String FONDO_AZUL = "\u001B[44m";
+    static final String FONDO_MORADO = "\u001B[45m";
+
     static Scanner teclado = new Scanner(System.in);
 
     // Tablero donde se colocan los personajes
@@ -63,8 +80,14 @@ public class Murdoku {
     public static void main(String[] args) {
 
       int opcion;
+    
+      mostrarIntroduccion();
+      mostrarInstrucciones();
 
     do {
+        limpiarConsola();
+
+        mostrarTitulo();
 
         mostrarTablero();
 
@@ -93,10 +116,10 @@ public class Murdoku {
 
             case 3:
                 if (!todosColocados()) {
-                    System.out.println("Todavía faltan personajes por colocar.");
+                    System.out.println(AMARILLO + "Todavia faltan personajes por colocar." + RESET);
 
                 } else if (!comprobarPistas()) {
-                    System.out.println("No se cumplen todas las pistas.");
+                    System.out.println(ROJO + "No se cumplen todas las pistas." + RESET);
 
                 } else {
 
@@ -105,14 +128,21 @@ public class Murdoku {
                     if (culpable == -1) {
                         System.out.println("Vicky debe compartir zona con exactamente un personaje.");
                     } else {
-                        System.out.println("¡Caso resuelto!");
-                        System.out.println("El culpable es " + nombres[culpable]);
+                        System.out.println(VERDE + NEGRITA + "¡CASO RESUELTO!" + RESET);
+                        System.out.println(AMARILLO + NEGRITA
+                            + "El culpable es: " + nombres[culpable]
+                            + RESET);
                     }
                 }
                 break;
 
             case 0:
-                System.out.println("Hasta pronto.");
+                System.out.println();
+                System.out.println(MORADO + NEGRITA
+                        + "======================================");
+                System.out.println("       ¡GRACIAS POR JUGAR A MURDOKU!");
+                System.out.println("======================================"
+                        + RESET);
                 break;
             
             case -1:
@@ -127,7 +157,59 @@ public class Murdoku {
 
 }
 
+    public static void mostrarInstrucciones() {
+
+        System.out.println();
+
+        System.out.println(FONDO_AZUL + NEGRITA
+                + "          COMO JUGAR A MURDOKU          "
+                + RESET);
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "OBJETIVO DEL JUEGO" + RESET);
+        System.out.println("Coloca a los siete personajes en el tablero");
+        System.out.println("y descubre quien es el culpable del picnic.");
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "REGLAS BASICAS" + RESET);
+        System.out.println("- Cada personaje tiene una pista personal.");
+        System.out.println("- No puede haber dos personajes en la misma fila.");
+        System.out.println("- No puede haber dos personajes en la misma columna.");
+        System.out.println("- Solo se pueden ocupar casillas transitables.");
+        System.out.println("- Puedes retirar personajes si necesitas cambiar su posicion.");
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "COMO EMPEZAR" + RESET);
+        System.out.println("Utiliza el menu para colocar o retirar personajes.");
+        System.out.println("Cuando todos esten colocados, intenta resolver el caso.");
+
+        System.out.println();
+    }
+    public static void mostrarTitulo() {
+        System.out.println();
+
+        System.out.println(FONDO_VERDE + NEGRITA
+                + "==============================================");
+
+        System.out.println("           MURDOKU - EL CASO DEL PICNIC       ");
+
+        System.out.println("==============================================" + RESET);
+
+        System.out.println();
+    }
+
     public static void mostrarTablero() {
+
+        System.out.println();
+
+        System.out.println(FONDO_MORADO + NEGRITA
+                + " TABLERO DEL PICNIC "
+                + RESET);
+
+        System.out.println();
 
         System.out.println("    1 2 3 4 5 6 7");
 
@@ -148,18 +230,87 @@ public class Murdoku {
 
                 } else {
 
-                    System.out.print(simboloElemento(elementos[fila][columna]) + " ");
+                    char simbolo = simboloElemento(elementos[fila][columna]);
+
+                    switch (elementos[fila][columna]) {
+
+                        case SILLA:
+                            System.out.print(AMARILLO + simbolo + RESET + " ");
+                            break;
+
+                        case ALFOMBRA:
+                            System.out.print(MORADO + simbolo + RESET + " ");
+                            break;
+
+                        case ARBOL:
+                            System.out.print(VERDE + simbolo + RESET + " ");
+                            break;
+
+                        case FLORES:
+                            System.out.print(ROSA + simbolo + RESET + " ");
+                            break;
+
+                        case PIEDRA:
+                            System.out.print(GRIS + simbolo + RESET + " ");
+                            break;
+
+                        case MESA:
+                            System.out.print(AZUL + simbolo + RESET + " ");
+                            break;
+
+                        default:
+                            System.out.print(simbolo + " ");
+                            break;
+                    }
                 }
             }
 
             System.out.println();
         }
+
+        // AQUÍ EMPIEZA LA LEYENDA
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "========== LEYENDA DEL TABLERO ==========" + RESET);
+
+        System.out.println(AMARILLO + "S" + RESET + " = Silla");
+        System.out.println(MORADO + "=" + RESET + " = Alfombra");
+        System.out.println(VERDE + "T" + RESET + " = Arbol");
+        System.out.println(ROSA + "*" + RESET + " = Flores");
+        System.out.println(GRIS + "P" + RESET + " = Piedra");
+        System.out.println(AZUL + "M" + RESET + " = Mesa");
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "========== OTROS SIMBOLOS ==========" + RESET);
+
+        System.out.println(AMARILLO + "A, B, C, D, E, F, V" + RESET
+                + " = Personajes");
+
+        System.out.println(ROJO + "X" + RESET
+                + " = Casilla transitable descartada por fila o columna ocupada");
+
+        System.out.println("." + " = Casilla vacia");
+
+        System.out.println();
+
+        System.out.println(NEGRITA + "========== ZONAS DEL PICNIC ==========" + RESET);
+
+        System.out.println(VERDE + "Zona 1" + RESET + " = Picnic");
+        System.out.println(VERDE + "Zona 2" + RESET + " = Jardin");
+        System.out.println(VERDE + "Zona 3" + RESET + " = Estanque");
+        System.out.println(VERDE + "Zona 4" + RESET + " = Cenador");
     }
 
     // Muestra los personajes que todavía NO se han colocado en el tablero
     public static void mostrarPersonajes(){
 
-        System.out.println("Personajes pendientes: ");
+        System.out.println();
+
+        System.out.println(AMARILLO + NEGRITA
+            + "========== PERSONAJES PENDIENTES =========="
+            + RESET);
 
         for (int i = 0; i < nombres.length; i++) {
         
@@ -172,12 +323,19 @@ public class Murdoku {
 
     public static void mostrarMenu() {
 
-        System.out.println("===== MURDOKU =====");
-        System.out.println("1. Colocar personaje");
-        System.out.println("2. Eliminar personaje");
-        System.out.println("3. Resolver el caso");
-        System.out.println("0. Salir");
-        System.out.print("Elige una opcion: ");
+        System.out.println();
+
+        System.out.println(FONDO_AZUL + NEGRITA
+            + "============= MENU PRINCIPAL ============="
+            + RESET);
+
+        System.out.println(VERDE + "1." + RESET + " Colocar personaje");
+        System.out.println(AMARILLO + "2." + RESET + " Retirar personaje");
+        System.out.println(MORADO + "3." + RESET + " Intentar resolver el caso");
+        System.out.println(ROJO + "0." + RESET + " Salir del juego");
+        System.out.print(AZUL + NEGRITA
+            + "Elige una opcion: "
+            + RESET);
 
 }
 
@@ -204,7 +362,8 @@ public class Murdoku {
 
         // Comprobacion que no este colocado anteriormente
         if (colocados[indice] == true) {
-            System.out.println("Este personaje ya esta colocado.");
+            System.out.println(ROJO
+                + "Ese personaje ya está colocado." + RESET);
             return;
         }
 
@@ -212,7 +371,9 @@ public class Murdoku {
         System.out.print("Introduce la fila (1-7): ");
 
         if (!teclado.hasNextInt()) {
-            System.out.println("Debes introducir un numero.");
+            System.out.println(ROJO + NEGRITA
+                + "Debes introducir un numero."
+                + RESET);
             teclado.next();
             return;
         }
@@ -244,7 +405,9 @@ public class Murdoku {
 
         // Comprobacion si la casilla esta ocupada
         if (tablero[fila][columna] != '\0') {
-            System.out.println("Esta casilla ya esta ocupada.");
+            System.out.print(AMARILLO + NEGRITA
+                + tablero[fila][columna]
+                + RESET);
             return;
         }
 
@@ -325,7 +488,13 @@ public class Murdoku {
         tablero[fila][columna] = letra;
         colocados[indice] = true;
 
-        System.out.println("Personaje colocado correctamente.");
+        System.out.println(VERDE + NEGRITA
+            + "¡PERSONAJE COLOCADO CORRECTAMENTE!"
+            + RESET);
+
+        System.out.println(AMARILLO
+            + "Personaje: " + nombres[indice]
+            + RESET);
     }
 
 
@@ -351,7 +520,7 @@ public class Murdoku {
 
         // Comprobamos que esté colocado
         if (!colocados[indice]) {
-            System.out.println("Ese personaje no está colocado.");
+            System.out.println(ROJO + "Ese personaje no esta colocado." + RESET);
             return;
         }
 
@@ -366,7 +535,7 @@ public class Murdoku {
 
         colocados[indice] = false;
 
-        System.out.println("Personaje retirado correctamente.");
+        System.out.println(VERDE + "Personaje retirado correctamente." + RESET);
 }
 
     // Devuelve el símbolo correspondiente a un elemento
@@ -567,6 +736,34 @@ public class Murdoku {
         }
 
         return false;
+    }
+
+    public static void limpiarConsola() {
+        System.out.print("\u001B[H\u001B[2J");
+        System.out.flush();
+    }
+
+    public static void mostrarIntroduccion() {
+
+        System.out.println();
+
+        System.out.println(FONDO_MORADO + NEGRITA
+                + "       EL MISTERIO DEL PICNIC       "
+                + RESET);
+
+        System.out.println();
+
+        System.out.println("Algo terrible ha ocurrido durante el picnic...");
+        System.out.println("Vicky ha sido encontrada sin vida.");
+        System.out.println("Entre los invitados se esconde el culpable.");
+
+        System.out.println();
+
+        System.out.println(AMARILLO + NEGRITA
+                + "¿SERAS CAPAZ DE DESCUBRIR QUIEN HA SIDO?"
+                + RESET);
+
+        System.out.println();
     }
 
 }
